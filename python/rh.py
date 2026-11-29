@@ -18,12 +18,12 @@ from itertools import product
 """
 Utilities
 """
-def utility(reward, gamma, hist):
+def utility(reward, γ, hist):
     def helper(ts):
         t, *ts = ts
         if len(ts) == 0:
             return reward[t]
-        return reward[t] + gamma[t] * helper(ts)
+        return reward[t] + γ[t] * helper(ts)
 
     ts = hist.split(',')
     return helper(ts)
@@ -45,7 +45,7 @@ def minmax(dictionary):
 
 def get_two_step_hists(t_list):
     up_to_two_step = [','.join(ts) for ts in product(t_list, t_list)]
-    return [h for h in up_to_two_step if 'e' not in h]
+    return [h for h in up_to_two_step if 'ε' not in h]
 
 
 def normalize(util):
@@ -69,35 +69,35 @@ def pref_scale(hist_list, true_utils):
 
 def get_gammas(utils):
     """Uses two-step histories of the form 't,t'."""
-    t_list = [k for k in utils if len(k.split(',')) == 1 and k != 'e']
-    gamma = {k: (utils[f"{k},{k}"] - utils[k]) / utils[k] for k in t_list}
-    gamma['e'] = 1
-    return gamma
+    t_list = [k for k in utils if len(k.split(',')) == 1 and k != 'ε']
+    γ = {k: (utils[f"{k},{k}"] - utils[k]) / utils[k] for k in t_list}
+    γ['ε'] = 1
+    return γ
 
 
 """
 Algorithm
 """
-def get_reward_and_gamma(reward, gamma, t_list):
+def get_reward_and_gamma(reward, γ, t_list):
     """Computes reward and discount functions from preferences.
 
     Only queries O(|T|) histories: each one-step history 't' and each
     repeated two-step history 't,t'.
     """
-    # one-step histories (including 'e') and repeated two-step histories
+    # one-step histories (including 'ε') and repeated two-step histories
     twos = [h for h in get_two_step_hists(t_list) if h.split(',')[0] == h.split(',')[1]]
     hists = twos + t_list
 
     # get preferences
-    true_utils = {t: utility(reward, gamma, t) for t in hists}
+    true_utils = {t: utility(reward, γ, t) for t in hists}
 
     # sort, prefscale
     sorted_hists = pref_sort(true_utils)
     p = pref_scale(sorted_hists, true_utils)
 
-    # assign utility, shifted so the empty history 'e' has utility 0
+    # assign utility, shifted so the empty history 'ε' has utility 0
     invp = {k: 1 - p[k] for k in sorted_hists}
-    util = {k: v - invp['e'] for k, v in invp.items()}
+    util = {k: v - invp['ε'] for k, v in invp.items()}
 
     # output
     r = {k: v for k, v in util.items() if len(k.split(',')) == 1}
@@ -108,10 +108,10 @@ def get_reward_and_gamma(reward, gamma, t_list):
 """
 Experiments
 """
-def evaluate(true_r, true_g, alg_r, alg_g, eps=1e-6):
+def evaluate(true_r, true_γ, alg_r, alg_γ, eps=1e-6):
     # define utility functions
-    true_util = partial(utility, true_r, true_g)
-    alg_util = partial(utility, alg_r, alg_g)
+    true_util = partial(utility, true_r, true_γ)
+    alg_util = partial(utility, alg_r, alg_γ)
 
     # get histories
     t_list = list(true_r.keys())
@@ -139,12 +139,12 @@ def get_random_value_function(min_t, max_t):
     num_transitions = random.randint(min_t, max_t)
 
     reward = {f'{i}': random.uniform(-10, 10) for i in range(num_transitions)}
-    reward['e'] = 0
+    reward['ε'] = 0
 
-    gamma = {f'{i}': random.random() for i in range(num_transitions)}
-    gamma['e'] = 1
+    γ = {f'{i}': random.random() for i in range(num_transitions)}
+    γ['ε'] = 1
 
-    return reward, gamma
+    return reward, γ
 
 
 def main():
@@ -153,11 +153,11 @@ def main():
     successes = 0
 
     for _ in range(num_trials):
-        reward, gamma = get_random_value_function(min_t, max_t)
+        reward, γ = get_random_value_function(min_t, max_t)
         t_list = list(reward.keys())
 
-        alg_r, alg_g = get_reward_and_gamma(reward, gamma, t_list)
-        res = evaluate(reward, gamma, alg_r, alg_g)
+        alg_r, alg_γ = get_reward_and_gamma(reward, γ, t_list)
+        res = evaluate(reward, γ, alg_r, alg_γ)
 
         if not all(v['close'] for v in res.values()):
             for k in res:
