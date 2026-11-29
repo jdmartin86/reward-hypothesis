@@ -7,8 +7,8 @@ The paper, [Settling the Reward Hypothesis](https://arxiv.org/abs/2212.10420), p
 
 #### Code
 This repository contains Lean code of the paper's main theoretical result. It also contains Python code for computing the reward and discount functions for any goal under the paper's formalism. In particular, the repository contains:
-1. A Lean 4 formalization of the Markov Reward Theorem (Theorem 4.1) ([`lean/`](lean/)). 
-2. The algorithm from Bowling et al., 2023 ([`python/reward_hypothesis.py`](python/reward_hypothesis.py)).
+1. A Lean 4 formalization of the Markov Reward Theorem (Theorem 4.1) ([`mrt.lean`](lean/mrt.lean)). 
+2. The algorithm from Bowling et al., 2023 (Algorithm 1) ([`rh.py`](python/rh.py)).
 
 The paper also introduces an algorithm for computing rewards and discounts. 
 This algorithm returns approximate solutions within $\epsilon$ of the true rewards and discounts expressed by a preference relation over histories.
