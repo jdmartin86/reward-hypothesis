@@ -14,4 +14,4 @@ RUN pip install --no-cache-dir -r /tmp/requirements.txt
 ENV PYTHONPATH=/app
 
 # Start the app
-CMD [ "python", "python/exact_reward_hypothesis.py" ]
+CMD [ "python", "python/reward_hypothesis.py" ]
