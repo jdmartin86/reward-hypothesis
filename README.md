@@ -22,24 +22,16 @@ Clone this git repo and enter the directory.
 git clone git@github.com:jdmartin86/reward-hypothesis.git
 cd reward-hypothesis
 ```
-
-##### Checking the Lean Proof
-With [elan](https://github.com/leanprover/elan) installed:
+Lean, with [elan](https://github.com/leanprover/elan) installed:
 ```
 cd lean
 lake exe cache get   # download prebuilt Mathlib
 lake build           # check all proofs
 ```
-See [`lean/README.md`](lean/README.md) for more.
 
-##### Running the Algorithm
-1. Build the Docker image.
+Python
 ```
 docker build -t rh .
-```
-
-2. Run the Docker image.
-```
 docker run rh
 ```
 
