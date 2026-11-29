@@ -4,7 +4,7 @@ This directory contains a Lean 4 / Mathlib formalization of the Markov Reward Th
 
 ## What is formalized
 
-All definitions and proofs live in [`RewHyp.lean`](RewHyp.lean):
+All definitions and proofs live in [`mrt.lean`](mrt.lean):
 
 | Lean name | Paper | Status |
 |---|---|---|
@@ -63,7 +63,7 @@ A successful build means Lean has checked every proof. Expect one `declaration u
 To see what the main theorem depends on, create a file such as `Axioms.lean`:
 
 ```lean
-import RewHyp
+import mrt
 #print axioms Markov_Reward_Theorem
 ```
 
