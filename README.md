@@ -5,15 +5,13 @@ This idea is due to Michael Littman and Rich Sutton.
 
 This repository contains code for computing reward and discount functions that respect the preconditions of the Reward Hypothesis. It also contains Lean code of the paper's main theoretical result. In particular, the repository contains:
 1. The approximate algorithm from Bowling et al., 2023 ([`python/reward_hypothesis.py`](python/reward_hypothesis.py)).
-2. An exact algorithm ([`python/exact_reward_hypothesis.py`](python/exact_reward_hypothesis.py)).
-3. A Lean 4 formalization of the Markov Reward Theorem (Theorem 4.1) ([`lean/`](lean/)). 
+2. A Lean 4 formalization of the Markov Reward Theorem (Theorem 4.1) ([`lean/`](lean/)). 
 
 #### Summary
 
 The 2023 ICML paper, [Settling the Reward Hypothesis](https://arxiv.org/abs/2212.10420), proposes an axiomatic formalism of the hypothesis and proves when it holds.
 The paper also introduces an algorithm for computing rewards and discounts. 
 This algorithm returns approximate solutions within $\epsilon$ of the true rewards and discounts expressed by a preference relation over histories.
-In the repository, we also provide an exact algorithm that is theoretically guaranteed to produce a reinforcable representation of the goal.
 
 📝 Paper: [Settling the Reward Hypothesis](https://arxiv.org/abs/2212.10420).  
 🎞️ Slides: [Spotlight presentation](https://icml.cc/media/icml-2023/Slides/25534_aJY3dQW.pdf).
