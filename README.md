@@ -3,7 +3,7 @@
 _All that we mean by goals and purposes can be well thought of as maximization of a scalar reward signal._  
 — The Reward Hypothesis, due to Michael Littman and Rich Sutton
 
-The paper, [Settling the Reward Hypothesis](https://arxiv.org/abs/2212.10420), proposes an axiomatic formalism and shows when it holds. It frames _goals_ as preference relations over interaction histories. The paper proves that whenever a goal satisfies all the axioms, an equivalent Markov reward is guaranteed to exist. 
+The paper, [Settling the Reward Hypothesis](https://arxiv.org/abs/2212.10420), proposes an axiomatic formalism of the hypothesis and shows when it holds. It frames _goals_ as preference relations over interaction histories. The paper proves that whenever a goal satisfies all the axioms, an equivalent Markov reward is guaranteed to exist. 
 
 #### Code
 This repository contains Lean code of the paper's main theoretical result. It also contains Python code for computing the reward and discount functions for any goal under the paper's formalism. In particular, the repository contains:
