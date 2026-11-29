@@ -10,8 +10,7 @@ This repository contains Lean code of the paper's main theoretical result. It al
 1. A Lean 4 formalization of the Markov Reward Theorem (Theorem 4.1) ([`mrt.lean`](lean/mrt.lean)). 
 2. The algorithm from Bowling et al., 2023 (Algorithm 1) ([`rh.py`](python/rh.py)).
 
-The paper also introduces an algorithm for computing rewards and discounts. 
-This algorithm returns approximate solutions within $\epsilon$ of the true rewards and discounts expressed by a preference relation over histories.
+For more details, see the main text and slide deck.
 
 📝 Paper: [Settling the Reward Hypothesis](https://arxiv.org/abs/2212.10420).  
 🎞️ Slides: [ICML Spotlight, 2023](https://icml.cc/media/icml-2023/Slides/25534_aJY3dQW.pdf).
